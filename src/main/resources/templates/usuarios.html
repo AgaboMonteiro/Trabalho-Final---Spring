@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- para validar os parametros utilizado, para organizar os atributos -->
+	<head>
+		<div th:replace="cabecalho :: head"></div> <!-- sitaxe para importar o cabeçalho, ele pega o conteudo e coloca no replace -->
+		
+		<title>Crud Manager - Usuários</title>
+	</head>
+	<body>
+		<div class="container my-2">
+			<h1>Usuários</h1>
+			<div>			
+				<!-- ancora link disfarçado de botão o @{ pega o contexto da requisição -->	
+				<a th:href="@{/users/form}" 
+					class="btn btn-primary btn-sm mb-3 float-right">
+		   			Adicionar Usuário
+        		</a>
+			</div>
+			<table class="table table-striped table-responsive-md">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Email</th>
+						<th>Gênero</th>
+						<th>Endereço</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="user : ${usuariosList}"> <!-- todo atributo do thymeleaf começa com o ch:, atributo fica dentro da tag  -->
+						<td th:text="${user.name}"></td> <!-- objeto -->
+						<td th:text="${user.email}"></td>
+						<td th:text="${user.gender}"></td>
+						<td th:text="${user.address.place + ', nº' + user.address.number}"></td>
+						<td></td>
+						<td>
+							<a class="btn btn-primary"
+							   th:href="@{/users/update/{id}(id = ${user.id})}"><!-- thymeleaf trablahaa no rest de url id é substituido pelo id do usuario-->
+								Alterar
+								</a>
+								
+							<a class="btn btn-danger"
+							th:href="@{/users/delete/{id}(id = ${user.id})}">
+							Excluir
+							</a>			
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</body>
+</html>
