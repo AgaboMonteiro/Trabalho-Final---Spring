@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Crud Manager - Início</title>
+</head>
+
+<body>
+	<div th:replace="~{cabecalho :: menu}"></div>
+
+    <div class="container my-5">
+
+        <div class="text-center mb-5">
+            <h1>Crud Manager</h1>
+            <p class="text-muted">
+                Sistema de gerenciamento de usuários, equipamentos e reparos.
+            </p>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Usuários</h4>
+                        <p class="card-text">
+                            Gerencie os usuários.
+                        </p>
+                        <a th:href="@{/users}" class="btn btn-primary">
+                            Acessar usuários
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Equipamentos</h4>
+                        <p class="card-text">
+                            Cadastre e consulte os equipamentos.
+                        </p>
+                        <a th:href="@{/equipments}" class="btn btn-primary">
+                            Acessar equipamentos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Reparos</h4>
+                        <p class="card-text">
+                            Registre os reparos dos equipamentos.
+                        </p>
+                        <a th:href="@{/repairs}" class="btn btn-primary">
+                            Acessar reparos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

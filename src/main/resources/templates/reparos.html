@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- para validar os parametros utilizado, para organizar os atributos -->
+	<head>
+		<div th:replace="cabecalho :: head"></div> <!-- sitaxe para importar o cabeçalho, ele pega o conteudo e coloca no replace -->
+		
+		<title>Crud Manager - Reparos</title>
+	</head>
+	<body>
+	<div th:replace="~{cabecalho :: menu}"></div>
+		<div class="container my-2">
+			<h1>Reparos</h1>
+			<div>			
+				<!-- ancora link disfarçado de botão o @{ pega o contexto da requisição -->	
+				<a th:href="@{/repairs/form}" 
+					class="btn btn-primary btn-sm mb-3 float-right">
+		   			Adicionar um Reparo
+        		</a>
+			</div>
+			<table class="table table-striped table-responsive-md">
+				<thead>
+					<tr>
+						<th>Descrição</th>
+						<th>Data</th>
+						<th>Status</th>
+						<th>Equipamento</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="repair : ${reparosList}"> <!-- todo atributo do thymeleaf começa com o ch:, atributo fica dentro da tag  -->
+						<td th:text="${repair.description}"></td> <!-- objeto -->
+						<td th:text="${#temporals.format(repair.requestDate, 'dd/MM/yyyy')}"></td> <!-- facilitar a visulização -->
+						<td th:text="${repair.status}"></td>
+						<td th:text="${repair.equipment.name}"></td>
+						<td>
+							<a class="btn btn-primary"
+							   th:href="@{/repairs/update/{id}(id = ${repair.id})}"><!-- thymeleaf trablahaa no rest de url id é substituido pelo id do usuario-->
+								Alterar
+								</a>
+								
+							<a class="btn btn-danger"
+							th:href="@{/repairs/delete/{id}(id = ${repair.id})}">
+							Excluir
+							</a>			
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</body>
+</html>

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -15,6 +16,7 @@ import org.springframework.validation.BindingResult;
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.User;
 import br.edu.ifsuldeminas.mch.web3.springcrud.repos.AddressRepository;
 import br.edu.ifsuldeminas.mch.web3.springcrud.repos.UserRepository;
+import br.edu.ifsuldeminas.mch.web3.springcrud.service.UserService;
 import jakarta.validation.Valid;
 
 @Controller
@@ -31,6 +33,9 @@ public class UserController {
 	
 	@Autowired
 	private AddressRepository addressRepositoy;//add para endereço
+	
+	@Autowired
+	private UserService userService;//add para login
 	
 	//colocar pagina de home
 	
@@ -61,7 +66,7 @@ public class UserController {
 		
 		
 		addressRepositoy.save(user.getAddress());//add para endereço
-		userRepo.save(user);
+		userService.salvar(user);//mudei para login
 		
 		return "redirect:/users"; 
 	}

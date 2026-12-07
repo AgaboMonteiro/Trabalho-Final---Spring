@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+<div th:replace="cabecalho :: head"></div>
+
+	<title>Crud Manager - Reparo</title>
+</head>
+
+<body>
+<div th:replace="~{cabecalho :: menu}"></div>
+	<div class="container my-2">
+		<h2>Reparo</h2>
+		<!-- action define para onde a gente vai mandar com o th: do thymeleaf -->
+		<!-- quando não defino por padrão é o get-->
+		<form action="#" 
+		      method="POST" 
+		      th:action="@{/repairs/save}"
+		      th:object ="${reparo}">
+		
+			<input type="hidden" 
+				   id="id"
+				   th:field="*{id}"><!-- com esse id o thymeleaf sabe o objeto que quero pegar -->
+			
+			
+			<!-- validação FIELDS usa quando vai pegar alguma coisa relacionada aos campos e chama o método nesse casso hasserros e acessando a expressão fields ele pega a expressão do erro q esta no nome  -->
+			<span th:if="${#fields.hasErrors('description')}" 
+				  th:errors="*{description}" 
+				  class="text-danger">
+			</span> 
+			<input type="text" 
+				   placeholder="Descrição	" 
+				   class="form-control mb-4 col-4"
+				   th:field="*{description}"> 
+			
+			
+			
+			<span th:if="${#fields.hasErrors('requestDate')}" 
+				  th:errors="*{requestDate}" 
+				  class="text-danger">
+			</span> 
+			<input type="date" 
+				   placeholder="requestDate" 
+				   class="form-control mb-4 col-4"
+				   th:field="*{requestDate}">
+				   
+				   
+			
+			<span th:if="${#fields.hasErrors('status')}" 
+				  th:errors="*{status}" 
+				  class="text-danger">
+			</span> 
+			
+			<input type="text" 
+				   placeholder="Status" 
+				   class="form-control mb-4 col-4"
+				   th:field="*{status}">
+				   
+				   
+			<!-- Campo para selecionar equipamento -->
+			
+			<span th:if="${erroEquipamento}"
+			      th:text="${erroEquipamento}"
+			      class="text-danger">
+			</span>   
+			
+			<select class="form-control mb-4 col-4" th:field="*{equipment.id}">
+			    <option value="">Selecione um equipamento</option>
+			
+			    <option th:each="equipment : ${equipamentosList}"
+			            th:value="${equipment.id}"
+			            th:text="${equipment.name}">
+			    </option>
+			</select>
+			
+
+
+			
+			
+			<button type="submit" 
+					class="btn btn-info col-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary"
+		th:href="@{/repairs}">
+		Reparos
+		</a>
+	</div>
+</body>
+</html>

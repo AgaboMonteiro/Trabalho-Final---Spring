@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- para validar os parametros utilizado, para organizar os atributos -->
+	<head>
+<!-- jQuery --><script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<!-- jQuery UI --><script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<!-- Bootstrap --><script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+		<div th:replace="cabecalho :: head"></div> <!-- sitaxe para importar o cabeçalho, ele pega o conteudo e coloca no replace -->
+		
+		<title>Crud Manager - Equipamentos</title>
+	</head>
+	<body>
+	<div th:replace="~{cabecalho :: menu}"></div>
+		<div class="container my-2">
+			<h1>Equipamentos</h1>
+			
+			    <!-- Mensagem de erro -->
+		    <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show">
+		        <span th:text="${erro}"></span>
+		
+		        <button type="button" class="close" data-dismiss="alert">
+		            <span>&times;</span>
+		        </button>
+		    </div>
+			
+			<div>			
+				<!-- ancora link disfarçado de botão o @{ pega o contexto da requisição -->	
+				<a th:href="@{/equipments/form}" 
+					class="btn btn-primary btn-sm mb-3 float-right">
+		   			Adicionar Equipamento
+        		</a>
+			</div>
+			<table class="table table-striped table-responsive-md">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Marca</th>
+						<th>Número do Patrimônio</th>
+						<th>Localização</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="equipment : ${equipamentosList}"> <!-- todo atributo do thymeleaf começa com o ch:, atributo fica dentro da tag  -->
+						<td th:text="${equipment.name}"></td> <!-- objeto -->
+						<td th:text="${equipment.brand}"></td>
+						<td th:text="${equipment.assetNumber}"></td>
+						<td th:text="${equipment.location}"></td>
+						<td>
+							<a class="btn btn-primary"
+							   th:href="@{/equipments/update/{id}(id = ${equipment.id})}"><!-- thymeleaf trablahaa no rest de url id é substituido pelo id do usuario-->
+								Alterar
+								</a>
+								
+							<a class="btn btn-danger"
+							th:href="@{/equipments/delete/{id}(id = ${equipment.id})}">
+							Excluir
+							</a>			
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</body>
+</html>
